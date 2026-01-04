@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MÁ NHỚ NA THÚI QÁ 😡😡</title>
+
+<style>
+  body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto;
+    background: linear-gradient(135deg,#0f1020,#2b0f1a);
+    color:#fff;
+    overflow:hidden;
+  }
+
+  /* RUNG MẠNH (mobile nhìn rõ) */
+  body.shake{
+    animation: shake 0.6s;
+  }
+
+  @keyframes shake{
+    0%{transform:translate(0)}
+    10%{transform:translate(-12px,10px)}
+    20%{transform:translate(12px,-10px)}
+    30%{transform:translate(-12px,-10px)}
+    40%{transform:translate(12px,10px)}
+    50%{transform:translate(-10px,8px)}
+    60%{transform:translate(10px,-8px)}
+    70%{transform:translate(-8px,-6px)}
+    80%{transform:translate(8px,6px)}
+    90%{transform:translate(-6px,4px)}
+    100%{transform:translate(0)}
+  }
+
+  .card{
+    background: rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:22px;
+    padding:28px;
+    width:min(420px,95%);
+    text-align:center;
+    box-shadow:0 25px 70px rgba(0,0,0,0.6);
+    position:relative;
+  }
+
+  h1{margin:0 0 8px;font-size:26px}
+  .question{margin:16px 0 20px;font-size:20px;font-weight:700}
+
+  .buttons{
+    position:relative;
+    height:160px;
+  }
+
+  button{
+    padding:12px 20px;
+    border:none;
+    border-radius:16px;
+    font-size:16px;
+    font-weight:800;
+    cursor:pointer;
+    position:absolute;
+    color:white;
+    user-select:none;
+  }
+
+  #yesBtn{
+    background: linear-gradient(135deg,#22c55e,#60a5fa);
+    left:50%;
+    top:10px;
+    transform:translateX(-50%);
+  }
+
+  #noBtn{
+    background: linear-gradient(135deg,#ff3b3b,#ff6b6b);
+    left:50%;
+    top:90px;
+    transform:translateX(-50%);
+    transition: 0.25s ease;
+  }
+
+  .result{
+    margin-top:20px;
+    padding:14px;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.05);
+    min-height:56px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:16px;
+  }
+
+  .heart{
+    position:fixed;
+    font-size:26px;
+    animation: floatUp 1.6s ease forwards;
+    pointer-events:none;
+  }
+
+  @keyframes floatUp{
+    0%{opacity:1; transform:translateY(0) scale(1)}
+    100%{opacity:0; transform:translateY(-160px) scale(1.8)}
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>MÁ NHỚ NA THÚI QÁ 😡😡</h1>
+  <div class="question">na có thương minh hong</div>
+
+  <div class="buttons">
+    <button id="yesBtn">coá</button>
+    <button id="noBtn">đéo</button>
+  </div>
+
+  <div class="result" id="result">Chọn đi Na 😼</div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const result = document.getElementById("result");
+
+  let speed = 260; // càng né càng nhanh
+
+  function moveNo(){
+    // CHẠY RA NGOÀI MÀN HÌNH
+    const x = Math.random() * (window.innerWidth + 200) - 100;
+    const y = Math.random() * (window.innerHeight + 200) - 100;
+
+    speed = Math.max(40, speed - 30); // tăng tốc mạnh
+    noBtn.style.transition = speed + "ms ease";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+    noBtn.style.transform = "none";
+
+    result.innerText = "câu trả lời sai ròi xin mời chọn lại 😡";
+  }
+
+  noBtn.addEventListener("mouseover", moveNo);
+  noBtn.addEventListener("touchstart", moveNo);
+  noBtn.addEventListener("click", moveNo);
+
+  function createHeart(){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "💗";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.top = (window.innerHeight - 20) + "px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),1600);
+  }
+
+  function strongVibrate(){
+    if (navigator.vibrate) {
+      navigator.vibrate([200,100,200,100,300]);
+    }
+  }
+
+  yesBtn.addEventListener("click", ()=>{
+    result.innerText = "thương em iu nhiều lắm 💋💗";
+
+    // RUNG MẠNH
+    document.body.classList.add("shake");
+    setTimeout(()=>document.body.classList.remove("shake"),600);
+
+    strongVibrate();
+
+    // TIM BAY
+    for(let i=0;i<22;i++){
+      setTimeout(createHeart, i*70);
+    }
+  });
+</script>
+
+</body>
+</html>
